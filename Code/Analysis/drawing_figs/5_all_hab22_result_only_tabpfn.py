@@ -1,0 +1,94 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_style("white")  # 或者 sns.set_theme(style="white")
+
+from matplotlib import rcParams
+from matplotlib.font_manager import FontProperties
+
+# 设置全局字体为 Cambria
+rcParams['font.family'] = 'Cambria'
+rcParams['font.size'] = 22
+
+
+dftab = pd.read_csv('../all_results/baseline_2_1_tabpfn_nobeast.csv')
+
+dftab_syn = pd.read_csv('../all_results/baseline_3_2_tabpfn_syn_advanced_nobeast.csv')
+
+include_ml = True
+
+df = []
+
+dfs = [dftab, dftab_syn]
+df_names = ['TabPFN', 'PsyPFN']
+
+for dfi, model in zip(dfs, df_names):
+    dfi['model_name'] = model
+    dfi['subsample_rate'] = dfi['subsample_rate'] / 0.9
+    df.append(dfi)
+
+df = pd.concat(df, ignore_index=True)
+
+df['content'] = df.subj.apply(lambda x: x.split('_')[0])
+
+overall = df.copy()        # 取所有 content 的样本
+overall["content"] = "Overall"  # 改 content 为 Overall
+
+plot_df = pd.concat([overall, df], ignore_index=True)
+
+
+palette = {
+    "PsyPFN": "#756AB6",
+    "TabPFN": "#E0AED0",
+}
+
+
+# Step 2: FacetGrid
+g = sns.FacetGrid(
+    data=plot_df,
+    col="content",
+    col_wrap=4,
+    height=4,
+    hue='model_name',
+    palette=palette,
+    aspect=0.9,
+    sharex=False,
+    # sharey=False
+)
+
+# Step 3: 保持统一的模型顺序
+g.map_dataframe(
+    sns.lineplot,
+    x="subsample_rate",
+    y="MSE",
+    # ci=None,
+    errorbar="se",
+)
+
+# 调整图例
+g.add_legend()
+handles, labels = g.axes[0].get_legend_handles_labels()
+new_order = [0, 1]
+handles = [handles[i] for i in new_order]
+labels = [labels[i] for i in new_order]
+g._legend.remove()
+g.fig.legend(handles, labels, loc='upper right', bbox_to_anchor=(1, 0.92), fontsize=14, frameon=False)
+
+g.set_titles("{col_name}")
+g.set_axis_labels(x_var="Ratio")
+# g.set_axis_labels(x_var="MSE", y_var="Models")
+# 调整整体标题和排版
+# plt.subplots_adjust(top=0.92)
+# g.fig.suptitle("Evaluation on the Full HAB22 Dataset (100% Training Set)", fontsize=16)
+'''
+
+'''
+
+for ax in g.axes.flat:
+    ax.tick_params(axis='x', which='both', bottom=True, top=False)
+    ax.tick_params(axis='y', which='both', left=True, right=False)
+
+plt.tight_layout()
+plt.savefig('./figs/5_all_ratio_only_tabpfn.pdf', format='pdf')
+plt.show()
