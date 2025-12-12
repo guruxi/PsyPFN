@@ -19,9 +19,9 @@ This is the formal implementation of the paper:
 - [X] Release PsyPFN checkpoints of all versions.
 - [X] Release the datasets for evaluation.
 - [X] Release the detailed instruction for reproduction.
-- [ ] Release a convenient interface to use PsyPFN for decision-making predictions.
+- [X] Release a convenient interface to use PsyPFN for decision-making predictions (See Part 2: Quick start).
 
-## Quick Start
+## Getting started
 
 ### Part 1: Setup
 
@@ -51,20 +51,18 @@ pip install -e .
 
 Then, download supplementary files from Google Drive:
 
-* `supp`: Contains all the checkpoints, real-world datasets (HAB22, Lu2025, Psy2025), and result files. <br>
-  Link: https://drive.google.com/file/d/1f1ZqUQrDe8eqMS9ycKU02WJCvqvsvPE-/view?usp=sharing <br>
-  
+* `supp`: Contains all the checkpoints, real-world datasets (HAB22, Lu2025, Psy2025), and result files. `<br>`
+  Link: https://drive.google.com/file/d/1f1ZqUQrDe8eqMS9ycKU02WJCvqvsvPE-/view?usp=sharing `<br>`
+
 Specifically, It contains a `PsyPFN `subfolder whose directory structure strictly matches that of **this project**. Therefore, when copying files from `supp` into this project, you can directly follow the corresponding relative paths in `supp` and place the files in the identical locations within this project.
 
 In the following sections, the **root directory** is assumed to be `./PsyPFN` in this project, or `supp/PsyPFN`.
 
 #### 1.2 Dataset preparation
 
-
 * Copy the **HAB22** dataset from `supp` . Location: `./Dataset/HAB22_indiv/Individuals R1 data.RData`.
 * Copy the **Lu2025** dataset from `supp`. Location:  `./Code/Analysis/Lu2025_evaluation/lu2025_utils/study2_binary_data_add_feats.csv`.
 * Copy the **Psy2025** dataset from `supp`. Location:`./Code/Analysis/Psy2025_evaluation/dataset/formal_Psy2025/all_dataset/dataset_add_feats.csv`.
-
 
 #### 1.3 Checkpoint preparation
 
@@ -79,13 +77,17 @@ A brief introduction :
 | PsyPFN-Human.pt | (Only for ablation study) TabPFN trained on HAB22 (without Pachur17).                     |
 | PsyPFN-Human.pt | (Only for ablation study) TabPFN trained on HAB22 (without Pachur17), Lu2025 and Psy2025. |
 
-### Part 2: Evaluation
+### Part 2: Quick start
 
-For all evaluation tasks, we provide the codes for TabPFN, PsyPFN, PsyPFN-MoE and baseline models (ML-based models and Psychological models) on three datasets (HAB22, Psy2025 and Lu2025). For PsyPFN-Human and PsyPFN-Human-L, please see the ablation study part in Step 4.
+After completing the setup, you can refer to the user guide in `./Code/Example/example.ipynb` to quickly get started and use the PsyPFN checkpoints for your own decision-making prediction tasks.
+
+### Part 3: Evaluation
+
+For all evaluation tasks, we provide the codes for TabPFN, PsyPFN, PsyPFN-MoE and baseline models (ML-based models and Psychological models) on three datasets (HAB22, Psy2025 and Lu2025). For PsyPFN-Human and PsyPFN-Human-L, please see the ablation study part.
 
  Also, you can directly download the results files from `supp`, which contain detailed results. For a given task, you can find the result file in the evaluation or the visualization program files.
 
-#### 2.1 Evaluation of PsyPFN and its variants
+#### 3.1 Evaluation of PsyPFN and its variants
 
 This section provides instructions for evaluation of **TabPFN, PsyPFN and PsyPFN-MoE**.
 
@@ -98,7 +100,7 @@ is_moe = True		# If False, then the model is PsyPFN; else the model is PsyPFN-Mo
 
 When you set these params, make sure the checkpoint path is correct.
 
-##### 2.1.1 HAB22 evaluation
+##### 3.1.1 HAB22 evaluation
 
 ```bash
 # evaluate PsyPFN and PsyPFN-MoE
@@ -111,7 +113,7 @@ cd ../baseline_evaluation
 python tabpfn_eval.py
 ```
 
-##### 2.1.2 Psy2025 evaluation
+##### 3.1.2 Psy2025 evaluation
 
 ```bash
 # change params, then you can separately evaluate all three models
@@ -119,7 +121,7 @@ cd ./Code/Analysis/Psy2025_evaluation/analysis
 python test_psypfn_for_psy2025.py
 ```
 
-##### 2.1.3 Lu2025 evaluation
+##### 3.1.3 Lu2025 evaluation
 
 ```bash
 # change params, then you can separately evaluate all three models
@@ -129,11 +131,11 @@ python test_psypfn_for_lu2025.py
 
 You can change the param `is_fewshot` to change the experiment setting, if you set it to True, then the context length will be reduced to 10%.
 
-#### 2.2 Evaluation of ML-based models and Psychological models
+#### 3.2 Evaluation of ML-based models and Psychological models
 
 This section provides instructions for evaluation of **baseline models**. For ML-based models, you can change the param `model_name` to XGBoost, CatBoost, and LightGBM.
 
-##### 2.2.1 HAB22 evaluation
+##### 3.2.1 HAB22 evaluation
 
 ```bash
 # For ML-based models
@@ -144,7 +146,7 @@ python ML_models_eval.py
 python individial_models_eval.py
 ```
 
-##### 2.2.2 Psy2025 evaluation
+##### 3.2.2 Psy2025 evaluation
 
 ```bash
 # For ML-based models
@@ -155,7 +157,7 @@ python test_ML_for_psy2025.py
 python test_psychological_for_psy2025.py
 ```
 
-##### 2.2.3 Lu2025 evaluation
+##### 3.2.3 Lu2025 evaluation
 
 ```bash
 # For ML-based models
@@ -169,15 +171,15 @@ python test_psychological_for_lu2025.py
 You can change the param `is_fewshot` to change the experiment setting, if you set it to True, then the context length will be reduced to 10%.
 
 <details>
-  <summary><h3>Part 3 (Optional): Reproducing more results </h3></summary>
+  <summary><h3>Part 4 (Optional): Reproducing more results </h3></summary>
 
 If you want to further reproduce more of the results that our paper presents, for example, NCE curve fitting/MoE visualization, please refer to this part.
 
-#### 3.1 Ablation study: PsyPFN-Human and PsyPFN-Human-L
+#### 4.1 Ablation study: PsyPFN-Human and PsyPFN-Human-L
 
 We evaluate PsyPFN-Human and PsyPFN-Human-L on the Pachur17 subset of HAB22.
 
-For the corresponding results of TabPFN/PsyPFN/PsyPFN-MoE, you can extract the Pachur17 part from the result files produced in Part 2.1.1.
+For the corresponding results of TabPFN/PsyPFN/PsyPFN-MoE, you can extract the Pachur17 part from the result files produced in HAB22 evaluation.
 
 ```bash
 # Evaluation on the Pachur17 subset
@@ -186,7 +188,7 @@ python PsyPFN-Human_eval.py
 python PsyPFN-Human-L_eval.py
 ```
 
-#### 3.2 NCE curve visualization
+#### 4.2 NCE curve visualization
 
 Due to the dataset structure constraint, we visualize NCE curves on Lu2025. It contains following steps:
 
@@ -209,7 +211,7 @@ Due to the dataset structure constraint, we visualize NCE curves on Lu2025. It c
    python fit_u_curve_psypfn.py
    ```
 
-#### 3.3 MoE visualization
+#### 4.3 MoE visualization
 
 We visualize the MoE distributions on HAB22. It contains following steps:
 
@@ -229,7 +231,7 @@ We visualize the MoE distributions on HAB22. It contains following steps:
    python 7_moe_analysis_all_layer_all_topk.py
    ```
 
-#### 3.4 Comparison with BeastGB
+#### 4.4 Comparison with BeastGB
 
 If you want to run BeastGB experiments, please copy  `./Code/Analysis/Lu2025_evaluation/lu2025_utils/study2_binary_data_add_feats_beast.csv ` for Lu2025 and `./Code/Analysis/Psy2025_evaluation/dataset/formal_Psy2025/all_dataset/dataset_add_feats_beast.csv ` for Psy2025 from `supp`.
 
@@ -249,25 +251,25 @@ cd ../../../Lu2025_evaluation/lu2025_other_tests
 python_test_ML_for_lu2025_beastgb.py
 ```
 
-#### 3.5 Hybrid model
+#### 4.5 Hybrid model
 
 On Lu2025, we implement and evaluate two types of hybrid model: confidence-based and NN-based. Then, we calculate the theoretically optimal hybrid model's performance. The evaluation metric is MSE.
 
-##### 3.5.1 Confidence-based hybrid
+##### 4.5.1 Confidence-based hybrid
 
 ```bash
 cd ./Code/Analysis/hybrid_evaluation
 python hybrid_lu2025_eval.py
 ```
 
-##### 3.5.2 NN-based hybrid
+##### 4.5.2 NN-based hybrid
 
 ```bash
 cd ./Code/Analysis/hybrid_evaluation
 python NN_hybrid_lu2025_eval.py
 ```
 
-##### 3.5.3 Optimal hybrid model
+##### 4.5.3 Optimal hybrid model
 
 The optimal model is only based on the evaluation results of TabPFN and PsyPFN, so the corresponding MSE scores can be calculated directly:
 
