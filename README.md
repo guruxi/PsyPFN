@@ -190,7 +190,7 @@ python PsyPFN-Human-L_eval.py
 
 #### 4.2 NCE curve visualization
 
-Due to the dataset structure constraint, we visualize NCE curves on Lu2025. It contains following steps:
+Due to the dataset structure constraint, we visualize NCE curves on Lu2025. The visualization process contains following steps:
 
 1. **Get the prediction probabilities of the given model** (TabPFN/PsyPFN):
 
