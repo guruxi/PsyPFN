@@ -8,7 +8,7 @@ This is the formal implementation of the paper:
 
 **Link:**		Arxiv
 
-* Corresponding author
+\* Corresponding author
 
 ## Framework
 
