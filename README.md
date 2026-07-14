@@ -287,7 +287,7 @@ Please cite our work as:
 ```tex
 @article{gu2026psypfn,
   title={Predicting Individual Decision-Making Via In-Context Learning},
-  author={Gu, Ruxi and Lu, Yi-Long and Zhang, Hang and Wang, Yizhou and Zilei, Serge and Wang, Wei},
+  author={Gu, Ruxi and Lu, Yi-Long and Zhang, Hang and Wang, Yizhou and Wang, Zilei and Wang, Wei},
   year={2026}
 }
 ```
