@@ -52,7 +52,7 @@ pip install -e .
 Then, download supplementary files from Google Drive:
 
 * `supp`: Contains all the checkpoints, real-world datasets (HAB22, Lu2025, Psy2025), and result files. `<br>`
-  Link: https://drive.google.com/file/d/1f1ZqUQrDe8eqMS9ycKU02WJCvqvsvPE-/view?usp=sharing
+  Link: https://drive.google.com/file/d/1f1ZqUQrDe8eqMS9ycKU02WJCvqvsvPE-/view?usp=sharing Password: 449844984498
 
 Specifically, It contains a `PsyPFN `subfolder whose directory structure strictly matches that of **this project**. Therefore, when copying files from `supp` into this project, you can directly follow the corresponding relative paths in `supp` and place the files in the identical locations within this project.
 
