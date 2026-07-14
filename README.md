@@ -8,7 +8,7 @@ This is the formal implementation of the paper:
 
 **Link:**		Arxiv
 
-† Equal contributions , * Corresponding author
+\* Corresponding authors
 
 ## Framework
 
@@ -51,8 +51,9 @@ pip install -e .
 
 Then, download supplementary files from Google Drive:
 
-* `supp`: Contains all the checkpoints, real-world datasets (HAB22, Lu2025, Psy2025), and result files. `<br>`
-  Link: https://drive.google.com/file/d/1f1ZqUQrDe8eqMS9ycKU02WJCvqvsvPE-/view?usp=sharing
+* `supp`: Contains all the checkpoints, real-world datasets (HAB22, Lu2025, Psy2025), and result files.
+
+  Link: https://drive.google.com/file/d/1f1ZqUQrDe8eqMS9ycKU02WJCvqvsvPE-/view?usp=sharing Password: 449844984498
 
 Specifically, It contains a `PsyPFN `subfolder whose directory structure strictly matches that of **this project**. Therefore, when copying files from `supp` into this project, you can directly follow the corresponding relative paths in `supp` and place the files in the identical locations within this project.
 
@@ -283,7 +284,10 @@ python 12_hybrid_plot_optimum.py
 ## Citation
 
 Please cite our work as:
-
-```
-XXX1
+```tex
+@article{gu2026psypfn,
+  title={Predicting Individual Decision-Making Via In-Context Learning},
+  author={Gu, Ruxi and Lu, Yi-Long and Zhang, Hang and Wang, Yizhou and Zilei, Serge and Wang, Wei},
+  year={2026}
+}
 ```
