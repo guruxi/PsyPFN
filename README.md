@@ -6,7 +6,7 @@ This is the formal implementation of the paper:
 
 **Authors:**	Ruxi Gu, Yi-Long Lu*, Hang Zhang, Yizhou Wang, Zilei Wang, Wei Wang*
 
-**Link:**		Arxiv
+**Arxiv:**		https://arxiv.org/abs/2612.44201
 
 \* Corresponding authors
 
@@ -285,9 +285,13 @@ python 12_hybrid_plot_optimum.py
 
 Please cite our work as:
 ```tex
-@article{gu2026psypfn,
-  title={Predicting Individual Decision-Making Via In-Context Learning},
-  author={Gu, Ruxi and Lu, Yi-Long and Zhang, Hang and Wang, Yizhou and Wang, Zilei and Wang, Wei},
-  year={2026}
+@misc{gu2026predictingindividualdecisionmakingincontext,
+      title={Predicting Individual Decision-Making Via In-Context Learning}, 
+      author={Ruxi Gu and Yi-Long Lu and Hang Zhang and Yizhou Wang and Zilei Wang and Wei Wang},
+      year={2026},
+      eprint={2612.44201},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2612.44201}, 
 }
 ```
